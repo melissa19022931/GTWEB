@@ -1,7 +1,7 @@
 <?php
 /**
  * Archivo:     app/helper/Sesion.php
- * Descripción: Funciones de apoyo para manejar la sesión y los roles.
+ * Descripción: Funciones de apoyo para sesión, roles, mensajes flash y token CSRF.
  */
 class Sesion
 {
@@ -29,6 +29,7 @@ class Sesion
         return true;
     }
 
+    public static function id(): int        { return (int)($_SESSION['id_usuario'] ?? 0); }
     public static function nombre(): string { return $_SESSION['nombre'] ?? ''; }
     public static function rol(): string    { return $_SESSION['rol'] ?? ''; }
     public static function esAdmin(): bool  { return self::rol() === 'Administrador'; }
@@ -57,5 +58,34 @@ class Sesion
     {
         $_SESSION = [];
         session_destroy();
+    }
+
+    /** Guarda un mensaje para mostrarlo en la siguiente página (tipo: success, danger, warning, info). */
+    public static function flash(string $tipo, string $mensaje): void
+    {
+        $_SESSION['flash'] = ['tipo' => $tipo, 'mensaje' => $mensaje];
+    }
+
+    /** Devuelve y borra el mensaje flash, o null si no hay. */
+    public static function obtenerFlash(): ?array
+    {
+        $f = $_SESSION['flash'] ?? null;
+        unset($_SESSION['flash']);
+        return $f;
+    }
+
+    /** Token CSRF de la sesión (se crea si no existe). */
+    public static function token(): string
+    {
+        if (empty($_SESSION['csrf'])) {
+            $_SESSION['csrf'] = bin2hex(random_bytes(32));
+        }
+        return $_SESSION['csrf'];
+    }
+
+    /** Verifica el token CSRF recibido por POST. */
+    public static function tokenValido(?string $token): bool
+    {
+        return !empty($_SESSION['csrf']) && is_string($token) && hash_equals($_SESSION['csrf'], $token);
     }
 }

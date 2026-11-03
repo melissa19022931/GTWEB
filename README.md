@@ -101,19 +101,19 @@ GTWEB/
 │   │   ├── config.php
 │   │   └── database.php
 │   │
-│   ├── controllers/
+│   ├── controller/
 │   │   ├── AuthController.php
 │   │   ├── HomeController.php
 │   │   ├── TareaController.php
 │   │   └── CategoriaController.php
 │   │
-│   ├── models/
+│   ├── model/
 │   │   ├── Usuario.php
 │   │   ├── Tarea.php
 │   │   ├── Categoria.php
 │   │   └── Auditoria.php
 │   │
-│   ├── helpers/
+│   ├── helper/
 │   │   ├── Sesion.php
 │   │   └── Validador.php
 │   │
@@ -121,6 +121,7 @@ GTWEB/
 │       ├── auth/
 │       │   ├── login.php
 │       │   ├── register.php
+│       │   └── forgot-password.php
 │       │   └── recover.php
 │       │
 │       ├── home/
@@ -128,11 +129,7 @@ GTWEB/
 │       ├── categorias/
 │       ├── error/
 │       │
-│       ├── layouts/
-│       │   ├── main.php
-│       │   └── auth.php
-│       │
-│       └── partials/
+│       ├── layout/
 │           ├── header.php
 │           ├── footer.php
 │           ├── navbar.php

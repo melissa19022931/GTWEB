@@ -6,9 +6,9 @@
   <meta name="description" content="adminHMD professional admin dashboard template">
   <title>Dashboard | adminHMD</title>
 
-  <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
-  <link rel="stylesheet" href="../assets/vendors/bootstrap-icons/bootstrap-icons.css">
-  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="/GTWEB/assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/GTWEB/assets/vendors/bootstrap-icons/bootstrap-icons.css">
+  <link rel="stylesheet" href="/GTWEB/assets/css/style.css">
 </head>
 
 <body>
@@ -78,7 +78,7 @@
       </nav>
 
       <div class="sidebar-user">
-        <img class="avatar-img avatar-md sidebar-user-avatar" src="../assets/images/avatar/avatar.jpg" alt="Admin Hasan">
+        <img class="avatar-img avatar-md sidebar-user-avatar" src="/GTWEB/assets/images/avatar/avatar.jpg" alt="Admin Hasan">
         <strong>Admin Hasan</strong>
         <small>Espacio activo</small>
       </div>
@@ -130,7 +130,7 @@
 
             <div class="dropdown">
               <button class="profile-button dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                <img class="avatar-img avatar-sm" src="../assets/images/avatar/avatar.jpg" alt="Admin Hasan">
+                <img class="avatar-img avatar-sm" src="/GTWEB/assets/images/avatar/avatar.jpg" alt="Admin Hasan">
                 <span class="profile-name d-none d-sm-inline">Admin Hasan</span>
               </button>
               <ul class="dropdown-menu dropdown-menu-end">
@@ -271,7 +271,7 @@
                   <tr>
                     <td>
                       <div class="d-flex align-items-center gap-2">
-                        <img class="avatar-img avatar-sm" src="../assets/images/avatar/avatar-1.jpg" alt="Sarah Ahmed">
+                        <img class="avatar-img avatar-sm" src="/GTWEB/assets/images/avatar/avatar-1.jpg" alt="Sarah Ahmed">
                         <div>
                           <p class="fw-semibold mb-0">Sarah Ahmed</p>
                           <p class="text-muted small mb-0">sarah@example.com</p>
@@ -287,7 +287,7 @@
                   <tr>
                     <td>
                       <div class="d-flex align-items-center gap-2">
-                        <img class="avatar-img avatar-sm" src="../assets/images/avatar/avatar-2.jpg" alt="Rafi Khan">
+                        <img class="avatar-img avatar-sm" src="/GTWEB/assets/images/avatar/avatar-2.jpg" alt="Rafi Khan">
                         <div>
                           <p class="fw-semibold mb-0">Rafi Khan</p>
                           <p class="text-muted small mb-0">rafi@example.com</p>
@@ -303,7 +303,7 @@
                   <tr>
                     <td>
                       <div class="d-flex align-items-center gap-2">
-                        <img class="avatar-img avatar-sm" src="../assets/images/avatar/avatar-3.jpg" alt="Nadia Islam">
+                        <img class="avatar-img avatar-sm" src="/GTWEB/assets/images/avatar/avatar-3.jpg" alt="Nadia Islam">
                         <div>
                           <p class="fw-semibold mb-0">Nadia Islam</p>
                           <p class="text-muted small mb-0">nadia@example.com</p>
@@ -319,7 +319,7 @@
                   <tr>
                     <td>
                       <div class="d-flex align-items-center gap-2">
-                        <img class="avatar-img avatar-sm" src="../assets/images/avatar/avatar-4.jpg" alt="Mina Torres">
+                        <img class="avatar-img avatar-sm" src="/GTWEB/assets/images/avatar/avatar-4.jpg" alt="Mina Torres">
                         <div>
                           <p class="fw-semibold mb-0">Mina Torres</p>
                           <p class="text-muted small mb-0">mina@example.com</p>
@@ -335,7 +335,7 @@
                   <tr>
                     <td>
                       <div class="d-flex align-items-center gap-2">
-                        <img class="avatar-img avatar-sm" src="../assets/images/avatar/avatar-5.jpg" alt="Jon Oliver">
+                        <img class="avatar-img avatar-sm" src="/GTWEB/assets/images/avatar/avatar-5.jpg" alt="Jon Oliver">
                         <div>
                           <p class="fw-semibold mb-0">Jon Oliver</p>
                           <p class="text-muted small mb-0">jon@example.com</p>
@@ -364,7 +364,7 @@
     </div>
   </div>
 
-  <script src="../assets/js/bootstrap.bundle.min.js"></script>
-  <script src="../assets/js/main.js"></script>
+  <script src="/GTWEB/assets/js/bootstrap.bundle.min.js"></script>
+  <script src="/GTWEB/assets/js/main.js"></script>
 </body>
 </html>

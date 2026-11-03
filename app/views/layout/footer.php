@@ -1,8 +1,9 @@
 <?php
 /**
  * Archivo:     app/view/layout/footer.php
- * Descripción: Pie de página, cierre de contenedores y scripts (plantilla adminHMD).
- *              Si la vista se mostró con navbar, cierra admin-main y admin-shell.
+ * Descripción: Pie de página, cierre de contenedores y scripts externos.
+ * Variables:   $conNavbar (la define Controller::vista), $scripts (opcional):
+ *              lista de archivos de assets/js que necesita la página, ej: ['categorias.js']
  */
 ?>
 <?php if ($conNavbar ?? true): ?>
@@ -19,9 +20,12 @@
 </div><!-- /.admin-shell -->
 <?php endif; ?>
 
-  <script src="/GTWEB/assets/js/bootstrap.bundle.min.js"></script>
-  <script src="/GTWEB/assets/js/main.js"></script>
+  <!-- Scripts externos: jQuery, Bootstrap, JS común y JS propio de cada página -->
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-  
+  <script src="<?= ASSETS_URL ?>js/bootstrap.bundle.min.js"></script>
+  <script src="<?= ASSETS_URL ?>js/main.js"></script>
+<?php foreach (($scripts ?? []) as $js): ?>
+  <script src="<?= ASSETS_URL ?>js/<?= htmlspecialchars($js) ?>"></script>
+<?php endforeach; ?>
 </body>
 </html>
