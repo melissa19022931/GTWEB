@@ -10,7 +10,7 @@ class Controller
     /**
      * Muestra una vista dentro del layout (header + navbar + footer).
      *
-     * @param string $vista     Ruta dentro de app/view, sin .php (ej: 'home/index')
+     * @param string $vista     Ruta dentro de app/views, sin .php (ej: 'home/index')
      * @param array  $datos     Variables disponibles en la vista. Claves especiales:
      *                          'titulo', 'bodyClass' y 'scripts' (archivos .js de assets/js)
      * @param bool   $conNavbar true = layout interno; false = layout externo
@@ -18,12 +18,12 @@ class Controller
     protected function vista(string $vista, array $datos = [], bool $conNavbar = true): void
     {
         extract($datos);
-        require APP_PATH . '/view/layout/header.php';
+        require APP_PATH . '/views/layout/header.php';
         if ($conNavbar) {
-            require APP_PATH . '/view/layout/navbar.php';
+            require APP_PATH . '/views/layout/navbar.php';
         }
-        require APP_PATH . '/view/' . $vista . '.php';
-        require APP_PATH . '/view/layout/footer.php';
+        require APP_PATH . '/views/' . $vista . '.php';
+        require APP_PATH . '/views/layout/footer.php';
     }
 
     /** Layout interno: páginas privadas, con menú lateral y barra superior. */

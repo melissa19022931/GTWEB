@@ -19,3 +19,4 @@
 </head>
 
 <body<?= !empty($bodyClass) ? ' class="' . htmlspecialchars($bodyClass) . '"' : '' ?>>
+
