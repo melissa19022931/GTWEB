@@ -18,7 +18,7 @@ BEGIN
     INSERT INTO auditoria (
         id_usuario,
         id_tarea,
-        tipo_accion,
+        accion,
         descripcion,
         fecha_hora
     )
@@ -223,5 +223,133 @@ BEGIN
 
     END IF;
 END$$
+
+-- ============================
+-- USUARIOS
+-- ============================
+
+DROP PROCEDURE IF EXISTS sp_usuario_por_correo$$
+
+CREATE PROCEDURE sp_usuario_por_correo(
+    IN p_correo VARCHAR(120)
+)
+BEGIN
+    SELECT
+        u.id_usuario,
+        u.id_rol,
+        u.nombre,
+        u.correo,
+        u.contrasena,
+        u.activo,
+        r.nombre AS rol
+    FROM usuario u
+    INNER JOIN rol r
+        ON u.id_rol = r.id_rol
+    WHERE u.correo = p_correo;
+END$$
+
+
+DROP PROCEDURE IF EXISTS sp_usuario_por_id$$
+
+CREATE PROCEDURE sp_usuario_por_id(
+    IN p_id_usuario INT
+)
+BEGIN
+    SELECT
+        u.id_usuario,
+        u.id_rol,
+        u.nombre,
+        u.correo,
+        u.contrasena,
+        u.activo,
+        r.nombre AS rol
+    FROM usuario u
+    INNER JOIN rol r
+        ON u.id_rol = r.id_rol
+    WHERE u.id_usuario = p_id_usuario;
+END$$
+
+
+DROP PROCEDURE IF EXISTS sp_usuario_crear$$
+
+CREATE PROCEDURE sp_usuario_crear(
+    IN p_nombre VARCHAR(100),
+    IN p_correo VARCHAR(120),
+    IN p_contrasena VARCHAR(255)
+)
+BEGIN
+    DECLARE v_id_rol INT;
+
+    IF EXISTS (
+        SELECT 1
+        FROM usuario
+        WHERE correo = p_correo
+    ) THEN
+
+        SELECT
+            'DUPLICADO' AS resultado,
+            0 AS id_usuario;
+
+    ELSE
+
+        SELECT id_rol
+        INTO v_id_rol
+        FROM rol
+        WHERE nombre = 'Usuario'
+        LIMIT 1;
+
+        INSERT INTO usuario (
+            id_rol,
+            nombre,
+            correo,
+            contrasena,
+            activo,
+            fecha_registro
+        )
+        VALUES (
+            v_id_rol,
+            p_nombre,
+            p_correo,
+            p_contrasena,
+            1,
+            NOW()
+        );
+
+        SELECT
+            'OK' AS resultado,
+            LAST_INSERT_ID() AS id_usuario;
+
+    END IF;
+END$$
+
+
+DROP PROCEDURE IF EXISTS sp_usuario_actualizar_clave$$
+
+CREATE PROCEDURE sp_usuario_actualizar_clave(
+    IN p_id_usuario INT,
+    IN p_contrasena VARCHAR(255)
+)
+BEGIN
+    IF EXISTS (
+        SELECT 1
+        FROM usuario
+        WHERE id_usuario = p_id_usuario
+    ) THEN
+
+        UPDATE usuario
+        SET contrasena = p_contrasena
+        WHERE id_usuario = p_id_usuario;
+
+        SELECT 'OK' AS resultado;
+
+    ELSE
+
+        SELECT 'NO_EXISTE' AS resultado;
+
+    END IF;
+END$$
+
+
+
 
 DELIMITER ;

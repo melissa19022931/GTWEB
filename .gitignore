@@ -1,3 +1,4 @@
 .vs/
 .vscode/
-app/config/database.php
+/app/config/database.php
+/app/config/correo.php
