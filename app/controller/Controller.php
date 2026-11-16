@@ -18,12 +18,12 @@ class Controller
     protected function vista(string $vista, array $datos = [], bool $conNavbar = true): void
     {
         extract($datos);
-        require APP_PATH . '/view/layout/header.php';
+        require APP_PATH . '/views/layout/header.php';
         if ($conNavbar) {
-            require APP_PATH . '/view/layout/navbar.php';
+            require APP_PATH . '/views/layout/navbar.php';
         }
-        require APP_PATH . '/view/' . $vista . '.php';
-        require APP_PATH . '/view/layout/footer.php';
+        require APP_PATH . '/views/' . $vista . '.php';
+        require APP_PATH . '/views/layout/footer.php';
     }
 
     /** Layout interno: páginas privadas, con menú lateral y barra superior. */

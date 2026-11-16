@@ -1,39 +1,88 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="adminHMD authentication page">
-  <title>Forgot Password | adminHMD</title>
-
-  <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
-  <link rel="stylesheet" href="../assets/vendors/bootstrap-icons/bootstrap-icons.css">
-  <link rel="stylesheet" href="../assets/css/style.css">
-</head>
-
-<body class="auth-body">
-  <button class="icon-button theme-toggle auth-theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme" title="Switch color theme">
-    <i class="bi bi-moon-stars" data-theme-icon aria-hidden="true"></i>
-  </button>
-  <main class="auth-page">
+<main class="auth-page">
     <section class="auth-card">
-      <a class="auth-brand" href="index.html"><span class="brand-icon"><i class="bi bi-grid-1x2-fill" aria-hidden="true"></i></span><span><strong>Gestor de Tareas</strong><small>Obtén un enlace para restablecer tu cuenta.</small></span></a>
-      <div class="auth-visual"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80" alt="Persona revisando tareas y planificaciones"></div>
-      <form class="needs-validation" novalidate>
-        <div class="mb-4">
-          <p class="eyebrow mb-1">Acceso seguro</p>
-          <h1 class="h3 mb-1">Recuperar contraseña</h1>
-          <p class="text-muted mb-0">Obtén un enlace para restablecer tu cuenta.</p>
-        </div>
-        <div class="mb-4"><label class="form-label" for="forgotEmail">Correo electrónico</label><input class="form-control" id="forgotEmail" type="email" required><div class="invalid-feedback">Ingresa un correo válido.</div></div>
-        <button class="btn btn-primary w-100" type="submit"><i class="bi bi-envelope-arrow-up" aria-hidden="true"></i> Enviar enlace de restablecimiento</button>
-      </form>
-      <p class="text-muted small mt-3 mb-0">Revisa tu bandeja de entrada y la carpeta de spam después de enviar.</p>
-      <div class="auth-footer">¿Lo recordaste? <a href="login.html">Volver al inicio de sesión</a></div>
-    </section>
-  </main>
 
-  <script src="../assets/js/bootstrap.bundle.min.js"></script>
-  <script src="../assets/js/main.js"></script>
-</body>
-</html>
+        <a class="auth-brand" href="<?= BASE_URL ?>index.php?c=auth&a=login">
+            <span class="brand-icon">
+                <i class="bi bi-check2-square"></i>
+            </span>
+
+            <span>
+                <strong>Gestor de Tareas</strong>
+                <small>Recupera el acceso a tu cuenta.</small>
+            </span>
+        </a>
+
+        <div class="auth-visual">
+            <img
+                src="<?= ASSETS_URL ?>images/png/dasher-ui-bootstrap-5.jpg"
+                alt="Gestor de Tareas">
+        </div>
+
+        <?php if (!empty($error)): ?>
+            <div class="alert alert-danger">
+                <?= htmlspecialchars($error) ?>
+            </div>
+        <?php endif; ?>
+
+        <?php if (!empty($success)): ?>
+            <div class="alert alert-success">
+                <?= htmlspecialchars($success) ?>
+            </div>
+        <?php endif; ?>
+
+        <form
+            method="post"
+            action="<?= BASE_URL ?>index.php?c=auth&a=recuperar">
+
+            <div class="mb-4">
+                <p class="eyebrow mb-1">Acceso seguro</p>
+
+                <h1 class="h3 mb-1">
+                    Recuperar contraseña
+                </h1>
+
+                <p class="text-muted mb-0">
+                    Ingresa el correo asociado a tu cuenta.
+                </p>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">
+                    Correo electrónico
+                </label>
+
+                <input
+                    class="form-control"
+                    type="email"
+                    name="correo"
+                    required>
+            </div>
+
+            <button
+                class="btn btn-primary w-100"
+                type="submit">
+                Generar código
+            </button>
+
+        </form>
+
+        <?php if (!empty($success)): ?>
+
+            <a
+                class="btn btn-success w-100 mt-3"
+                href="<?= BASE_URL ?>index.php?c=auth&a=restablecer">
+                Continuar
+            </a>
+
+        <?php endif; ?>
+
+        <div class="auth-footer">
+            ¿Recordaste tu contraseña?
+
+            <a href="<?= BASE_URL ?>index.php?c=auth&a=login">
+                Volver al inicio de sesión
+            </a>
+        </div>
+
+    </section>
+</main>
