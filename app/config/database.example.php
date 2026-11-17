@@ -14,7 +14,7 @@ class Database
     {
         if (self::$conexion === null) {
             self::$conexion = new PDO(
-                'mysql:host=localhost;dbname=gestor_tareas;charset=utf8mb4',
+                'mysql:host=localhost;port=3307;dbname=gestor_tareas;charset=utf8mb4',
                 'root',
                 '',
                 [
