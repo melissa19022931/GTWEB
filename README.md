@@ -239,6 +239,11 @@ database/03_procedimientos.sql
 5. Configurar conexión
 Archivo:
 
+Copiar los archivos de ejemplo y completar con los datos propios:
+
+- app/config/database.example.php → copiar como app/config/database.php
+- app/config/correo.example.php → copiar como app/config/correo.php
+
 app/config/database.php
 Ejemplo:
 
