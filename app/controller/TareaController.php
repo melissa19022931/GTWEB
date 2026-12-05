@@ -24,7 +24,7 @@ class TareaController extends ControllerPrivado
     /** Muestra la página; la tabla se llena por AJAX con listar(). */
     public function index(): void
     {
-        $this->vistaInterna('tarea/index', [
+        $this->vistaInterna('tareas/index', [
             'titulo'     => 'Mis tareas',
             'token'      => Sesion::token(),
             'categorias' => (new Categoria())->listar(),
