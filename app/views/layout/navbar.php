@@ -8,7 +8,6 @@ $actual = strtolower($_GET['c'] ?? 'home');
 $url    = fn(string $c, string $a = 'index') => BASE_URL . "index.php?c=$c&a=$a";
 $activo = fn(string $c) => $actual === $c ? ' active' : '';
 $nombre = Sesion::activa() ? Sesion::nombre() : 'Invitado';
-$rol    = Sesion::activa() ? Sesion::rol() : 'Sin sesión';
 ?>
 <div class="admin-shell">
   <div class="sidebar-backdrop" data-sidebar-close></div>
@@ -57,12 +56,6 @@ $rol    = Sesion::activa() ? Sesion::rol() : 'Sin sesión';
       </a>
       <?php endif; ?>
     </nav>
-
-    <div class="sidebar-user">
-      <img class="avatar-img avatar-md sidebar-user-avatar" src="<?= ASSETS_URL ?>images/avatar/avatar.jpg" alt="<?= htmlspecialchars($nombre) ?>">
-      <strong><?= htmlspecialchars($nombre) ?></strong>
-      <small><?= htmlspecialchars($rol) ?></small>
-    </div>
 
     <div class="sidebar-footer">
       <span class="status-dot"></span>

@@ -186,32 +186,6 @@ a {
   white-space: nowrap;
 }
 
-.sidebar-user {
-  margin: auto 1rem 1rem;
-  padding: 0.85rem;
-  display: grid;
-  justify-items: center;
-  gap: 0.22rem;
-  border: 1px solid var(--admin-sidebar-border);
-  border-radius: 8px;
-  background: var(--admin-sidebar-soft);
-  text-align: center;
-}
-
-.sidebar-user-avatar {
-  border: 3px solid #53e9b9;
-}
-
-.sidebar-user strong {
-  color: var(--admin-sidebar-text-strong);
-  font-size: 1rem;
-  line-height: 1.1;
-}
-
-.sidebar-user small {
-  color: var(--admin-sidebar-muted);
-}
-
 .status-dot,
 .notification-dot {
   width: 9px;
