@@ -25,7 +25,7 @@
   <script src="<?= ASSETS_URL ?>js/bootstrap.bundle.min.js"></script>
   <script src="<?= ASSETS_URL ?>js/main.js"></script>
 <?php foreach (($scripts ?? []) as $js): ?>
-  <script src="<?= ASSETS_URL ?>js/<?= htmlspecialchars($js) ?>"></script>
+  <script src="<?= ASSETS_URL ?>js/<?= htmlspecialchars($js) ?>?v=<?= filemtime(ROOT_PATH . '/assets/js/' . $js) ?>"></script>
 <?php endforeach; ?>
 </body>
 </html>

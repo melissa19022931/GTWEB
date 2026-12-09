@@ -349,6 +349,59 @@ BEGIN
     END IF;
 END$$
 
+-- ============================
+-- CALENDARIO
+-- ============================
+
+DROP PROCEDURE IF EXISTS sp_calendario_eventos$$
+
+CREATE PROCEDURE sp_calendario_eventos(
+    IN p_id_usuario INT,
+    IN p_es_admin   TINYINT,
+    IN p_desde      DATE,
+    IN p_hasta      DATE
+)
+BEGIN
+    SELECT 'tarea' AS tipo,
+           t.id_tarea,
+           NULL AS id_recordatorio,
+           t.titulo,
+           t.fecha_vencimiento AS fecha,
+           t.estado,
+           t.prioridad,
+           NULL AS mensaje,
+           (t.estado <> 'Completada' AND t.fecha_vencimiento < NOW()) AS vencida
+      FROM tarea t
+     WHERE t.fecha_vencimiento IS NOT NULL
+       AND t.fecha_vencimiento >= p_desde
+       AND t.fecha_vencimiento < DATE_ADD(p_hasta, INTERVAL 1 DAY)
+       AND (p_es_admin = 1
+            OR t.id_usuario_creador = p_id_usuario
+            OR EXISTS (
+                SELECT 1
+                  FROM asignacion_tarea a
+                 WHERE a.id_tarea = t.id_tarea
+                   AND a.id_usuario = p_id_usuario
+            ))
+    UNION ALL
+    SELECT 'recordatorio',
+           r.id_tarea,
+           r.id_recordatorio,
+           t.titulo,
+           r.fecha_hora,
+           t.estado,
+           t.prioridad,
+           r.mensaje,
+           (t.estado <> 'Completada'
+            AND t.fecha_vencimiento IS NOT NULL
+            AND t.fecha_vencimiento < NOW())
+      FROM recordatorio r
+      JOIN tarea t ON t.id_tarea = r.id_tarea
+     WHERE r.id_usuario = p_id_usuario
+       AND r.fecha_hora >= p_desde
+       AND r.fecha_hora < DATE_ADD(p_hasta, INTERVAL 1 DAY)
+    ORDER BY fecha;
+END$$
 
 
 

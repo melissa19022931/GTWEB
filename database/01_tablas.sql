@@ -122,15 +122,22 @@ CREATE TABLE recordatorio (
     id_recordatorio INT AUTO_INCREMENT PRIMARY KEY,
 
     id_tarea INT NOT NULL,
+    id_usuario INT NOT NULL,
 
     fecha_hora DATETIME NOT NULL,
+    mensaje VARCHAR(255),
+    leido BOOLEAN NOT NULL DEFAULT FALSE,
     fecha_envio DATETIME,
 
     enviado BOOLEAN DEFAULT FALSE,
 
     CONSTRAINT fk_recordatorio_tarea
         FOREIGN KEY (id_tarea)
-        REFERENCES tarea(id_tarea)
+        REFERENCES tarea(id_tarea),
+
+    CONSTRAINT fk_recordatorio_usuario
+        FOREIGN KEY (id_usuario)
+        REFERENCES usuario(id_usuario)
 );
 
 -- =========================

@@ -64,7 +64,9 @@ $(function () {
     function dibujar(inicio, celdas, eventos) {
         var porDia = {};
         $.each(eventos, function (_, e) {
-            var dia = e.inicio.substr(0, 10);
+            var fecha = e.fecha || e.inicio;
+            if (typeof fecha !== 'string' || fecha.length < 10) { return; }
+            var dia = fecha.substr(0, 10);
             (porDia[dia] = porDia[dia] || []).push(e);
         });
 
@@ -87,12 +89,13 @@ $(function () {
             if (lista.length) {
                 var $caja = $('<div class="cal-eventos"></div>').appendTo($td);
                 $.each(lista, function (_, e) {
-                    var hora = e.inicio.substr(11, 5);
-                    var texto = (hora !== '00:00' ? hora + ' ' : '') + e.titulo;
+                    var fecha = e.fecha || e.inicio;
+                    var hora = fecha.length > 10 ? fecha.substr(11, 5) : '';
+                    var texto = (hora && hora !== '00:00' ? hora + ' ' : '') + e.titulo;
                     $('<a class="badge cal-evento text-decoration-none"></a>')
                         .addClass(claseEvento(e))
                         .attr('href', urls.tareas + '&id=' + encodeURIComponent(e.id_tarea))
-                        .attr('title', (e.tipo === 'recordatorio' ? 'Recordatorio: ' : 'Tarea: ') + e.titulo)
+                        .attr('title', (e.tipo === 'recordatorio' ? 'Recordatorio: ' : 'Tarea, vence el ' + fecha.substr(0, 10) + ': ') + e.titulo)
                         .text(texto)
                         .appendTo($caja);
                 });
