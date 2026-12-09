@@ -350,6 +350,53 @@ BEGIN
 END$$
 
 -- ============================
+-- TAREAS
+-- ============================
+
+DROP PROCEDURE IF EXISTS sp_tarea_editar$$
+
+CREATE PROCEDURE sp_tarea_editar(
+    IN p_id           INT,
+    IN p_id_usuario   INT,
+    IN p_es_admin     TINYINT,
+    IN p_id_categoria INT,
+    IN p_titulo       VARCHAR(150),
+    IN p_descripcion  TEXT,
+    IN p_prioridad    VARCHAR(10),
+    IN p_fecha        DATETIME
+)
+BEGIN
+    DECLARE v_creador INT DEFAULT NULL;
+
+    SELECT id_usuario_creador
+      INTO v_creador
+      FROM tarea
+     WHERE id_tarea = p_id;
+
+    IF v_creador IS NULL THEN
+        SELECT 'NO_EXISTE' AS resultado;
+    ELSEIF NOT (p_es_admin = 1 OR v_creador = p_id_usuario) THEN
+        SELECT 'SIN_PERMISO' AS resultado;
+    ELSEIF NOT EXISTS (
+        SELECT 1
+          FROM categoria
+         WHERE id_categoria = p_id_categoria
+    ) THEN
+        SELECT 'CATEGORIA_INVALIDA' AS resultado;
+    ELSE
+        UPDATE tarea
+           SET id_categoria      = p_id_categoria,
+               titulo            = p_titulo,
+               descripcion       = NULLIF(p_descripcion, ''),
+               prioridad         = p_prioridad,
+               fecha_vencimiento = p_fecha
+         WHERE id_tarea = p_id;
+
+        SELECT 'OK' AS resultado;
+    END IF;
+END$$
+
+-- ============================
 -- CALENDARIO
 -- ============================
 
