@@ -145,7 +145,7 @@ class AuthController extends Controller
                 $errores[] = 'Las contraseñas nuevas no coinciden';
             }
             if ($errores) {
-                $this->vistaExterna('auth/cambiar-clave', [
+                $this->vistaExterna('auth/change-password', [
                     'titulo'  => 'Cambiar contraseña',
                     'errores' => $errores,
                 ]);
@@ -170,7 +170,7 @@ class AuthController extends Controller
             $this->redirigir('auth', 'cambiarClave');
         }
 
-        $this->vistaExterna('auth/cambiar-clave', ['titulo' => 'Cambiar contraseña']);
+        $this->vistaExterna('auth/change-password', ['titulo' => 'Cambiar contraseña']);
     }
 
     /** GET: formulario. POST: solicita enlace (simulado). */
