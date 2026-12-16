@@ -135,7 +135,7 @@ class AuthController extends Controller
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $actual = $_POST['actual'] ?? '';
             $nueva  = $_POST['nueva'] ?? '';
-            $nueva2 = $_POST['nueva2'] ?? '';
+            $nueva2 = $_POST['confirmar'] ?? '';
 
             $errores = [];
             if (strlen($nueva) < 6) {
@@ -145,7 +145,7 @@ class AuthController extends Controller
                 $errores[] = 'Las contraseñas nuevas no coinciden';
             }
             if ($errores) {
-                $this->vistaExterna('auth/cambiar-clave', [
+                $this->vistaInterna('auth/change-password', [
                     'titulo'  => 'Cambiar contraseña',
                     'errores' => $errores,
                 ]);
@@ -170,7 +170,7 @@ class AuthController extends Controller
             $this->redirigir('auth', 'cambiarClave');
         }
 
-        $this->vistaExterna('auth/cambiar-clave', ['titulo' => 'Cambiar contraseña']);
+        $this->vistaInterna('auth/change-password', ['titulo' => 'Cambiar contraseña']);
     }
 
     /** GET: formulario. POST: solicita enlace (simulado). */
