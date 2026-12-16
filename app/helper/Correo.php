@@ -3,16 +3,18 @@
 require_once APP_PATH . '/helper/PHPMailer/src/PHPMailer.php';
 require_once APP_PATH . '/helper/PHPMailer/src/SMTP.php';
 
-function EnviarCorreoElectronico($asunto, $contenido, $destinatario)
+function EnviarCorreoElectronico($asunto, $contenido, $destinatario, $envioReal = false)
 {
     try
     {
+        if (!is_file(APP_PATH . '/config/correo.php')) {
+            return false;
+        }
         require APP_PATH . '/config/correo.php';
 
-        // Igual que el ejemplo del profesor:
-        // si no hay contraseña configurada se simula el envío.
-        if ($correoSalida === '' || $contrasennaSalida === '') {
-            return true;
+        // Los recordatorios conservan la simulación; recuperar exige envío real.
+        if (empty($correoSalida) || empty($contrasennaSalida)) {
+            return !$envioReal;
         }
 
         $mail = new PHPMailer();
@@ -40,11 +42,9 @@ function EnviarCorreoElectronico($asunto, $contenido, $destinatario)
         $mail->Subject = $asunto;
         $mail->Body = $contenido;
 
-        $mail->send();
-
-        return true;
+        return $mail->send();
     }
-    catch (Exception $e)
+    catch (Throwable $e)
     {
         return false;
     }

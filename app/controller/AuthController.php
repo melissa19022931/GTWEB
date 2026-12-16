@@ -173,15 +173,93 @@ class AuthController extends Controller
         $this->vistaInterna('auth/change-password', ['titulo' => 'Cambiar contraseña']);
     }
 
-    /** GET: formulario. POST: solicita enlace (simulado). */
+    /** GET: formulario. POST: genera y envía el código de recuperación. */
     public function recuperar(): void
     {
+        $datos = ['titulo' => 'Recuperar contraseña'];
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $correo = trim($_POST['correo'] ?? '');
-            // TODO RF-05: generar token en recuperacion_contrasena y enviar correo SMTP
-            Sesion::flash('info', 'Si el correo existe, recibirás un enlace de recuperación.');
-            $this->redirigir('auth', 'login');
+            $correo = trim((string) ($_POST['correo'] ?? ''));
+            if (!Sesion::tokenValido(is_string($_POST['csrf'] ?? null) ? $_POST['csrf'] : null)) {
+                $datos['error'] = 'Solicitud no válida. Intenta nuevamente.';
+            } elseif (!filter_var($correo, FILTER_VALIDATE_EMAIL) || strlen($correo) > 120) {
+                $datos['error'] = 'Ingresa un correo válido.';
+            } else {
+                try {
+                    $u = $this->modelo->porCorreo($correo);
+                    if ($u && (int) $u['activo'] === 1) {
+                        require_once APP_PATH . '/helper/Correo.php';
+                        $codigo = (string) random_int(100000, 999999);
+                        $hash = password_hash($codigo, PASSWORD_BCRYPT);
+                        $r = $this->modelo->crearRecuperacion((int) $u['id_usuario'], $hash);
+                        if (($r['resultado'] ?? '') === 'OK') {
+                            $enviado = EnviarCorreoElectronico(
+                                'Recuperación de contraseña',
+                                '<p>Tu código de recuperación es: <strong>' . $codigo . '</strong>.</p>' .
+                                '<p>Vence en 15 minutos. Si no solicitaste el cambio, ignora este correo.</p>',
+                                $u['correo'],
+                                true
+                            );
+                            if (!$enviado) {
+                                error_log('GTWEB: no se pudo enviar el código de recuperación.');
+                            }
+                        }
+                    }
+                } catch (Throwable $e) {
+                    error_log('GTWEB: error al solicitar recuperación: ' . $e->getMessage());
+                }
+                // No se revela si el correo pertenece a una cuenta.
+                $datos['success'] = 'Si el correo corresponde a una cuenta activa, recibirás un código. Revisa tu bandeja de entrada y spam.';
+                $_SESSION['correo_recuperacion'] = $correo;
+            }
         }
-        $this->vistaExterna('auth/forgot-password', ['titulo' => 'Recuperar contraseña']);
+        $this->vistaExterna('auth/forgot-password', $datos);
+    }
+
+    /** GET: formulario. POST: valida el código y restablece la contraseña. */
+    public function restablecer(): void
+    {
+        $datos = [
+            'titulo' => 'Restablecer contraseña',
+            'correo' => $_SESSION['correo_recuperacion'] ?? '',
+        ];
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $correo = trim((string) ($_POST['correo'] ?? ''));
+            $codigo = trim((string) ($_POST['codigo'] ?? ''));
+            $nueva = (string) ($_POST['nueva'] ?? '');
+            $confirmar = (string) ($_POST['confirmar'] ?? '');
+            $datos['correo'] = $correo;
+
+            if (!Sesion::tokenValido(is_string($_POST['csrf'] ?? null) ? $_POST['csrf'] : null)) {
+                $datos['error'] = 'Solicitud no válida. Intenta nuevamente.';
+            } elseif (!filter_var($correo, FILTER_VALIDATE_EMAIL) || strlen($correo) > 120) {
+                $datos['error'] = 'Ingresa un correo válido.';
+            } elseif (!preg_match('/^[0-9]{6}$/D', $codigo)) {
+                $datos['error'] = 'Ingresa un código de seis dígitos.';
+            } elseif (strlen($nueva) < 6 || strlen($nueva) > 72 || strpos($nueva, "\0") !== false) {
+                $datos['error'] = 'La contraseña debe tener entre 6 y 72 bytes y no contener caracteres nulos.';
+            } elseif ($nueva !== $confirmar) {
+                $datos['error'] = 'Las contraseñas no coinciden.';
+            } else {
+                try {
+                    $r = $this->modelo->validarRecuperacion($correo);
+                    if (($r['resultado'] ?? '') === 'OK' && password_verify($codigo, $r['token'])) {
+                        $hash = password_hash($nueva, PASSWORD_BCRYPT);
+                        $resultado = $this->modelo->utilizarRecuperacion(
+                            (int) $r['id_usuario'], (int) $r['id_recuperacion'], $hash
+                        );
+                        if (($resultado['resultado'] ?? '') === 'OK') {
+                            unset($_SESSION['correo_recuperacion']);
+                            Sesion::flash('success', 'Contraseña actualizada. Inicia sesión.');
+                            $this->redirigir('auth', 'login');
+                        }
+                    }
+                    $datos['error'] = 'Código incorrecto, vencido o utilizado. Solicita otro si es necesario.';
+                } catch (Throwable $e) {
+                    error_log('GTWEB: error al restablecer contraseña: ' . $e->getMessage());
+                    $datos['error'] = 'No se pudo restablecer la contraseña. Intenta nuevamente.';
+                }
+            }
+        }
+        $this->vistaExterna('auth/recover', $datos);
     }
 }

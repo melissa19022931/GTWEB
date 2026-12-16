@@ -43,4 +43,19 @@ class Usuario extends Modelo
         }
         return $this->una('CALL sp_usuario_actualizar_clave(?, ?)', [$id, $hashNuevo]);
     }
+
+    public function crearRecuperacion(int $id, string $hash): array
+    {
+        return $this->una('CALL sp_recuperacion_crear(?, ?)', [$id, $hash]);
+    }
+
+    public function validarRecuperacion(string $correo): array
+    {
+        return $this->una('CALL sp_recuperacion_validar(?)', [$correo]);
+    }
+
+    public function utilizarRecuperacion(int $id, int $recuperacion, string $hash): array
+    {
+        return $this->una('CALL sp_recuperacion_utilizar(?, ?, ?)', [$id, $recuperacion, $hash]);
+    }
 }

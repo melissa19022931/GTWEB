@@ -21,6 +21,7 @@
         <form
             method="post"
             action="<?= BASE_URL ?>index.php?c=auth&a=restablecer">
+            <input type="hidden" name="csrf" value="<?= htmlspecialchars(Sesion::token()) ?>">
 
             <div class="mb-4">
                 <p class="eyebrow mb-1">
@@ -41,6 +42,7 @@
                     class="form-control"
                     type="email"
                     name="correo"
+                    value="<?= htmlspecialchars($correo ?? '') ?>"
                     required>
             </div>
 
