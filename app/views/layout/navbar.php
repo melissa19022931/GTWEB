@@ -50,10 +50,12 @@ $nombre = Sesion::activa() ? Sesion::nombre() : 'Invitado';
         <span class="nav-icon"><i class="bi bi-tags" aria-hidden="true"></i></span>
         <span class="nav-text">Categorías</span>
       </a>
+      <!--
       <a class="nav-link<?= $activo('usuario') ?>" href="<?= $url('usuario') ?>">
         <span class="nav-icon"><i class="bi bi-people" aria-hidden="true"></i></span>
         <span class="nav-text">Usuarios</span>
       </a>
+      -->
       <?php endif; ?>
     </nav>
 
@@ -89,8 +91,7 @@ $nombre = Sesion::activa() ? Sesion::nombre() : 'Invitado';
           <div class="dropdown">
             <button class="profile-button dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
               <img class="avatar-img avatar-sm" src="<?= ASSETS_URL ?>images/avatar/avatar.jpg" alt="<?= htmlspecialchars($nombre) ?>">
-              <span class="profile-name d-none d-sm-inline"><?= htmlspecialchars($nombre) ?></span>
-            </button>
+              <span><?= htmlspecialchars(Sesion::nombre()) ?></span>
             <ul class="dropdown-menu dropdown-menu-end">
               <li><a class="dropdown-item" href="<?= $url('auth', 'cambiarClave') ?>">Cambiar contraseña</a></li>
               <li><hr class="dropdown-divider"></li>
